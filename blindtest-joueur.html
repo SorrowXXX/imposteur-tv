@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 	<meta name="robots" content="noindex">
 	<meta name="theme-color" content="#000000">
-	<title>Blind test · Joueur</title>
+	<title>Blind test · Player</title>
 	<style>
 		:root {
 			--text: #f5f5f7;
@@ -262,35 +262,35 @@
 	</header>
 
 	<section id="join">
-		<h1>Rejoindre le blind test</h1>
-		<p class="muted">Choisis le pseudo affiché sur la TV.</p>
-		<input id="name" maxlength="14" placeholder="Ton pseudo" autocomplete="off" autocapitalize="words">
-		<button id="joinBtn">Rejoindre</button>
+		<h1>Join the blind test</h1>
+		<p class="muted">Pick the name shown on the TV.</p>
+		<input id="name" maxlength="14" placeholder="Your name" autocomplete="off" autocapitalize="words">
+		<button id="joinBtn">Join</button>
 		<p class="muted" id="joinStatus"></p>
 	</section>
 
 	<section id="wait">
-		<h1>Tu es dans la partie</h1>
-		<p class="muted">Le blind test se lance depuis la TV.</p>
+		<h1>You’re in the game</h1>
+		<p class="muted">The blind test is started from the TV.</p>
 		<div class="list" id="players"></div>
 	</section>
 
 	<section id="vote">
-		<h1>Choisis le thème</h1>
-		<p class="muted">Le thème le plus voté sera joué.</p>
+		<h1>Pick the theme</h1>
+		<p class="muted">The theme with the most votes will be played.</p>
 		<div id="voteOptions"></div>
 	</section>
 
 	<section id="play">
 		<p class="muted" id="roundInfo" style="margin-top:0"></p>
-		<h1 id="playTitle">Écoute…</h1>
+		<h1 id="playTitle">Listen…</h1>
 		<div id="special"></div>
 		<p class="muted" id="playHelp"></p>
 		<div id="playZone"></div>
 	</section>
 
 	<section id="result">
-		<p class="muted" style="margin-top:0">C'était…</p>
+		<p class="muted" style="margin-top:0">It was…</p>
 		<div class="reveal" id="revealBox"></div>
 		<div class="points" id="points"></div>
 		<p class="muted" id="resultHelp" style="text-align:center"></p>
@@ -302,9 +302,9 @@
 	</section>
 
 	<section id="refused">
-		<h1>Impossible de rejoindre</h1>
+		<h1>Couldn’t join</h1>
 		<p class="muted" id="refusedText"></p>
-		<button id="retryBtn" style="background:rgba(255,255,255,0.1);color:var(--text)">Réessayer</button>
+		<button id="retryBtn" style="background:rgba(255,255,255,0.1);color:var(--text)">Try again</button>
 	</section>
 
 	<script src="js/peerjs.min.js"></script>
@@ -352,10 +352,10 @@
 			// ---------- Connexion ----------
 			function connect() {
 				var name = $('name').value.trim();
-				if (!room) return ($('joinStatus').textContent = 'Scanne le QR code affiché sur la TV.');
-				if (!name) return ($('joinStatus').textContent = 'Choisis un pseudo.');
+				if (!room) return ($('joinStatus').textContent = 'Scan the QR code shown on the TV.');
+				if (!name) return ($('joinStatus').textContent = 'Pick a name.');
 				try { localStorage.setItem('btName', name); } catch (e) { }
-				$('joinStatus').textContent = 'Connexion à la TV…';
+				$('joinStatus').textContent = 'Connecting to the TV…';
 				$('joinBtn').disabled = true;
 				if (peer) peer.destroy();
 				peer = new Peer();
@@ -366,13 +366,13 @@
 					conn.on('close', function () { lost(); });
 				});
 				peer.on('error', function (err) {
-					lost(err.type === 'peer-unavailable' ? 'Ce blind test n\'existe plus sur la TV. Rescanne le QR code.' : null);
+					lost(err.type === 'peer-unavailable' ? 'This blind test no longer exists on the TV. Scan the QR code again.' : null);
 				});
 			}
 
 			function lost(message) {
 				$('joinBtn').disabled = false;
-				$('refusedText').textContent = message || 'La connexion avec la TV a été perdue.';
+				$('refusedText').textContent = message || 'The connection to the TV was lost.';
 				show('refused');
 			}
 
@@ -416,20 +416,20 @@
 						onBuzzed(m);
 						break;
 					case 'wrong':
-						$('playTitle').textContent = 'Raté…';
-						$('playHelp').textContent = 'Mauvaise réponse : tu ne peux plus buzzer sur ce morceau.';
+						$('playTitle').textContent = 'Missed…';
+						$('playHelp').textContent = 'Wrong answer: you can’t buzz again on this track.';
 						round.locked = true;
 						vibrate(200);
 						break;
 					case 'resume':
 						if (!round.locked) {
-							$('playTitle').textContent = 'Ça repart !';
-							$('playHelp').textContent = 'Buzz dès que tu sais.';
+							$('playTitle').textContent = 'Back on!';
+							$('playHelp').textContent = 'Buzz as soon as you know.';
 							$('buzzBtn').disabled = false;
 						}
 						break;
 					case 'answered':
-						$('playHelp').textContent = 'Réponse envoyée. Attends la révélation…';
+						$('playHelp').textContent = 'Answer sent. Wait for the reveal…';
 						break;
 					case 'feedback':
 						onFeedback(m);
@@ -439,8 +439,8 @@
 						break;
 					case 'final':
 						show('final');
-						$('finalTitle').textContent = m.rank === 1 ? 'Tu gagnes ! 🏆' : m.rank + (m.rank === 1 ? 'er' : 'e') + ' sur ' + m.total;
-						$('finalText').textContent = m.score + ' points · meilleure série : ' + m.best + ' bonnes réponses d\'affilée.';
+						$('finalTitle').textContent = m.rank === 1 ? 'You win! 🏆' : m.rank + (['th', 'st', 'nd', 'rd'][m.rank % 100 > 10 && m.rank % 100 < 14 ? 0 : m.rank % 10] || 'th') + ' of ' + m.total;
+						$('finalText').textContent = m.score + ' points · best streak: ' + m.best + ' right answers in a row.';
 						setScore(m.score);
 						vibrate(m.rank === 1 ? [80, 60, 80, 60, 200] : 60);
 						break;
@@ -448,7 +448,7 @@
 			}
 
 			function setScore(n) {
-				$('score').textContent = n + ' pt' + (n > 1 ? 's' : '');
+				$('score').textContent = n + (n === 1 ? ' pt' : ' pts');
 			}
 
 			// ---------- Manche ----------
@@ -456,10 +456,10 @@
 				round = m;
 				chosen = null;
 				show('play');
-				$('roundInfo').textContent = 'Manche ' + m.n + ' / ' + m.total + ' · ' + m.theme;
-				$('special').innerHTML = m.special === 'express' ? '<span class="tag">Express · 5 s · points doublés</span>' :
-					m.special === 'artist' ? '<span class="tag">Qui chante ? · seul l\'artiste compte</span>' : '';
-				$('playTitle').textContent = 'Prépare-toi…';
+				$('roundInfo').textContent = 'Round ' + m.n + ' / ' + m.total + ' · ' + m.theme;
+				$('special').innerHTML = m.special === 'express' ? '<span class="tag">Express · 5 s · double points</span>' :
+					m.special === 'artist' ? '<span class="tag">Who’s singing? · only the artist counts</span>' : '';
+				$('playTitle').textContent = 'Get ready…';
 				$('playHelp').textContent = '';
 				var zone = $('playZone');
 				if (m.mode === 'buzzer') {
@@ -474,9 +474,9 @@
 						return '<button class="answer" data-i="' + i + '" disabled>' + escapeHtml(o) + '</button>';
 					}).join('');
 				} else {
-					zone.innerHTML = '<input id="artist" placeholder="Artiste" autocomplete="off" autocapitalize="words" disabled>' +
-						(m.artistOnly ? '' : '<input id="title" placeholder="Titre" autocomplete="off" disabled>') +
-						'<button id="sendGuess" disabled>Envoyer</button>';
+					zone.innerHTML = '<input id="artist" placeholder="Artist" autocomplete="off" autocapitalize="words" disabled>' +
+						(m.artistOnly ? '' : '<input id="title" placeholder="Title" autocomplete="off" disabled>') +
+						'<button id="sendGuess" disabled>Send</button>';
 					$('sendGuess').onclick = sendGuess;
 					[].forEach.call(zone.querySelectorAll('input'), function (input) {
 						input.addEventListener('keydown', function (e) { if (e.key === 'Enter') sendGuess(); });
@@ -487,18 +487,18 @@
 			function enable(locked, answered) {
 				if (!round) return;
 				vibrate(25);
-				$('playTitle').textContent = round.mode === 'buzzer' ? 'Buzz dès que tu sais !' : round.mode === 'qcm' ? 'Quel est ce morceau ?' : 'Artiste ? Titre ?';
+				$('playTitle').textContent = round.mode === 'buzzer' ? 'Buzz as soon as you know!' : round.mode === 'qcm' ? 'What’s this track?' : 'Artist? Title?';
 				if (round.mode === 'buzzer') {
 					round.locked = !!locked;
 					$('buzzBtn').disabled = !!locked;
-					$('playHelp').textContent = locked ? 'Tu es bloqué pour ce morceau.' : 'Le premier qui buzze répond à voix haute.';
+					$('playHelp').textContent = locked ? 'You’re locked out for this track.' : 'The first to buzz answers out loud.';
 				} else if (round.mode === 'qcm') {
 					[].forEach.call(document.querySelectorAll('.answer'), function (b) { b.disabled = !!answered; });
-					$('playHelp').textContent = answered ? 'Réponse envoyée.' : 'Plus tu réponds vite, plus tu marques.';
+					$('playHelp').textContent = answered ? 'Answer sent.' : 'The faster you answer, the more you score.';
 				} else {
 					[].forEach.call(document.querySelectorAll('#playZone input'), function (i) { i.disabled = false; });
 					$('sendGuess').disabled = false;
-					$('playHelp').textContent = 'Tu peux réessayer autant que tu veux.';
+					$('playHelp').textContent = 'You can try as many times as you like.';
 				}
 			}
 
@@ -506,12 +506,12 @@
 				if (!round || round.mode !== 'buzzer') return;
 				$('buzzBtn').disabled = true;
 				if (m.me) {
-					$('playTitle').textContent = 'À toi !';
-					$('playHelp').textContent = 'Donne ta réponse à voix haute.';
+					$('playTitle').textContent = 'Your turn!';
+					$('playHelp').textContent = 'Say your answer out loud.';
 					vibrate([60, 40, 60]);
 				} else {
-					$('playTitle').textContent = m.by + ' a buzzé';
-					$('playHelp').textContent = 'Si c\'est faux, tu pourras buzzer à nouveau.';
+					$('playTitle').textContent = m.by + ' buzzed';
+					$('playHelp').textContent = 'If they’re wrong, you can buzz again.';
 				}
 			}
 
@@ -537,12 +537,12 @@
 				if (a && m.artist) { a.className = 'is-found'; a.disabled = true; }
 				if (t && m.title) { t.className = 'is-found'; t.disabled = true; }
 				if (m.complete) {
-					$('playTitle').textContent = 'Trouvé !';
-					$('playHelp').textContent = 'Bravo. Attends la révélation…';
+					$('playTitle').textContent = 'Got it!';
+					$('playHelp').textContent = 'Well done. Wait for the reveal…';
 					$('sendGuess').disabled = true;
 					vibrate([40, 30, 40]);
 				} else {
-					$('playHelp').textContent = (m.artist ? 'Artiste ✓' : 'Artiste ✗') + (round.artistOnly ? '' : ' · ' + (m.title ? 'Titre ✓' : 'Titre ✗'));
+					$('playHelp').textContent = (m.artist ? 'Artist ✓' : 'Artist ✗') + (round.artistOnly ? '' : ' · ' + (m.title ? 'Title ✓' : 'Title ✗'));
 					if (!m.artist && !m.title) vibrate(80);
 				}
 			}
@@ -561,7 +561,7 @@
 						'<div><div class="t">' + escapeHtml(m.title) + '</div><div class="a">' + escapeHtml(m.artist) + '</div></div>';
 					$('points').textContent = m.points ? '+' + m.points : '0';
 					$('points').className = 'points ' + (m.points ? 'is-plus' : 'is-zero');
-					$('resultHelp').textContent = (m.streak >= 3 ? 'Série de ' + m.streak + ' ! ' : '') + (m.last ? 'Dernière manche : résultats sur la TV.' : 'Prochaine manche bientôt…');
+					$('resultHelp').textContent = (m.streak >= 3 ? 'Streak of ' + m.streak + '! ' : '') + (m.last ? 'Last round: results on the TV.' : 'Next round coming up…');
 					setScore(m.score);
 				}, round && round.mode === 'qcm' ? 1400 : 0);
 				vibrate(m.points ? [50, 40, 50] : 120);
@@ -582,7 +582,7 @@
 			$('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') connect(); });
 
 			show('join');
-			if (!room) $('joinStatus').textContent = 'Scanne le QR code affiché sur la TV.';
+			if (!room) $('joinStatus').textContent = 'Scan the QR code shown on the TV.';
 		})();
 	</script>
 </body>

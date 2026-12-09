@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 	<meta name="robots" content="noindex">
 	<meta name="theme-color" content="#000000">
-	<title>Quiz &amp; Petit Bac · Joueur</title>
+	<title>Quiz &amp; Stop the Bus · Player</title>
 	<style>
 		:root {
 			--text: #f5f5f7;
@@ -472,30 +472,30 @@
 
 <body>
 	<header>
-		<div class="who"><span class="dot"></span><span id="me">Quiz &amp; Petit Bac</span></div>
+		<div class="who"><span class="dot"></span><span id="me">Quiz &amp; Stop the Bus</span></div>
 		<div class="score" id="score" style="display:none">0 pt</div>
 	</header>
 
 	<section id="join">
-		<h1>Rejoindre la partie</h1>
-		<p class="muted">Choisis le pseudo affiché sur la TV.</p>
-		<input id="name" maxlength="14" placeholder="Ton pseudo" autocomplete="off" autocapitalize="words">
-		<button id="joinBtn">Rejoindre</button>
+		<h1>Join the game</h1>
+		<p class="muted">Pick the name shown on the TV.</p>
+		<input id="name" maxlength="14" placeholder="Your name" autocomplete="off" autocapitalize="words">
+		<button id="joinBtn">Join</button>
 		<p class="muted" id="joinStatus"></p>
 	</section>
 
 	<section id="wait">
-		<h1>Tu es dans la partie</h1>
-		<p class="muted" id="waitHelp">La partie se lance depuis la TV.</p>
+		<h1>You’re in the game</h1>
+		<p class="muted" id="waitHelp">The game is started from the TV.</p>
 		<div class="list" id="players"></div>
 		<div class="host-box" id="hostBox" style="display:none">
-			<h2>👑 Tu peux lancer la partie</h2>
-			<p class="muted" style="margin-top:6px;font-size:14px">Difficulté du quiz</p>
+			<h2>👑 You can start the game</h2>
+			<p class="muted" style="margin-top:6px;font-size:14px">Quiz difficulty</p>
 			<div class="levels" id="levels"></div>
 			<button data-start="quiz:10">Quiz · 10 questions</button>
-			<button data-start="quiz:20" class="ghost">Quiz long · 20 questions</button>
-			<button data-start="bac:3">Petit Bac · 3 manches</button>
-			<button data-start="bac:5" class="ghost">Petit Bac long · 5 manches</button>
+			<button data-start="quiz:20" class="ghost">Long quiz · 20 questions</button>
+			<button data-start="bac:3">Stop the Bus · 3 rounds</button>
+			<button data-start="bac:5" class="ghost">Long Stop the Bus · 5 rounds</button>
 		</div>
 	</section>
 
@@ -519,7 +519,7 @@
 		<h1 class="center" id="qrAnswer" style="margin-top:6px"></h1>
 		<div class="points" id="qrPoints"></div>
 		<p class="muted center" id="qrHelp"></p>
-		<button class="ghost host-only" data-next style="display:none">Question suivante</button>
+		<button class="ghost host-only" data-next style="display:none">Next question</button>
 	</section>
 
 	<section id="bac">
@@ -527,43 +527,43 @@
 			<div class="letter" id="bacLetter"></div>
 			<div style="flex:1;margin-left:14px">
 				<div class="muted" id="bacInfo" style="margin-top:0"></div>
-				<div style="font-size:17px;font-weight:700">Un mot par catégorie</div>
+				<div style="font-size:17px;font-weight:700">One word per category</div>
 			</div>
 			<span class="timer" id="bacTimer"></span>
 		</div>
 		<div class="alert" id="bacAlert"></div>
 		<div id="bacFields"></div>
-		<button class="stop" id="stopBtn" disabled>STOP !</button>
-		<p class="muted center" id="bacHelp">Remplis toutes les catégories pour pouvoir dire STOP.</p>
+		<button class="stop" id="stopBtn" disabled>STOP!</button>
+		<p class="muted center" id="bacHelp">Fill in every category to be able to say STOP.</p>
 	</section>
 
 	<section id="review">
 		<div class="muted" id="revInfo" style="margin-top:0"></div>
 		<h1 id="revCat" style="margin-top:4px"></h1>
 		<div class="own" id="revOwn"></div>
-		<p class="muted">Refuse les réponses qui ne te semblent pas valables.</p>
+		<p class="muted">Reject the answers you don’t think are valid.</p>
 		<div id="revList"></div>
-		<button class="ghost host-only" data-next style="display:none">Catégorie suivante</button>
+		<button class="ghost host-only" data-next style="display:none">Next category</button>
 	</section>
 
 	<section id="bacScores">
-		<p class="muted center" style="margin-top:0">Points de la manche</p>
+		<p class="muted center" style="margin-top:0">Round points</p>
 		<div class="points" id="bsPoints"></div>
 		<p class="muted center" id="bsHelp"></p>
 		<div class="cells" id="bsCells"></div>
-		<button class="host-only" data-next style="display:none">Manche suivante</button>
+		<button class="host-only" data-next style="display:none">Next round</button>
 	</section>
 
 	<section id="final">
 		<h1 id="finalTitle"></h1>
 		<p class="muted" id="finalText"></p>
-		<button class="ghost host-only" data-next style="display:none">Retour à l'accueil</button>
+		<button class="ghost host-only" data-next style="display:none">Back to the lobby</button>
 	</section>
 
 	<section id="refused">
-		<h1>Impossible de rejoindre</h1>
+		<h1>Couldn’t join</h1>
 		<p class="muted" id="refusedText"></p>
-		<button id="retryBtn" class="ghost">Réessayer</button>
+		<button id="retryBtn" class="ghost">Try again</button>
 	</section>
 
 	<script src="js/peerjs.min.js"></script>
@@ -623,13 +623,18 @@
 			}
 
 			function setScore(n) {
-				$('score').textContent = n + ' pt' + (n > 1 ? 's' : '');
+				$('score').textContent = n + (n === 1 ? ' pt' : ' pts');
+			}
+
+			function ord(n) {
+				var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+				return n + (s[(v - 20) % 10] || s[v] || s[0]);
 			}
 
 			function setHost(host) {
 				isHost = !!host;
 				$('hostBox').style.display = isHost ? '' : 'none';
-				$('waitHelp').textContent = isHost ? 'Tu es l\'hôte : lance la partie d\'ici ou depuis la TV.' : 'La partie se lance depuis la TV.';
+				$('waitHelp').textContent = isHost ? 'You’re the host: start the game from here or from the TV.' : 'The game is started from the TV.';
 				each('.host-only', function (b) { b.style.display = isHost ? '' : 'none'; });
 			}
 
@@ -656,10 +661,10 @@
 			// ---------- Connexion ----------
 			function connect() {
 				var name = $('name').value.trim();
-				if (!room) return ($('joinStatus').textContent = 'Scanne le QR code affiché sur la TV.');
-				if (!name) return ($('joinStatus').textContent = 'Choisis un pseudo.');
+				if (!room) return ($('joinStatus').textContent = 'Scan the QR code shown on the TV.');
+				if (!name) return ($('joinStatus').textContent = 'Pick a name.');
 				try { localStorage.setItem('qzName', name); } catch (e) { }
-				$('joinStatus').textContent = 'Connexion à la TV…';
+				$('joinStatus').textContent = 'Connecting to the TV…';
 				$('joinBtn').disabled = true;
 				if (peer) peer.destroy();
 				peer = new Peer();
@@ -674,14 +679,14 @@
 					conn.on('close', function () { lost(); });
 				});
 				peer.on('error', function (err) {
-					lost(err.type === 'peer-unavailable' ? 'Cette partie n\'existe plus sur la TV. Rescanne le QR code.' : null);
+					lost(err.type === 'peer-unavailable' ? 'This game no longer exists on the TV. Scan the QR code again.' : null);
 				});
 			}
 
 			function lost(message) {
 				conn = null;
 				$('joinBtn').disabled = false;
-				$('refusedText').textContent = message || 'La connexion avec la TV a été perdue.';
+				$('refusedText').textContent = message || 'The connection to the TV was lost.';
 				clearInterval(countdown);
 				show('refused');
 			}
@@ -726,7 +731,7 @@
 						onQuestion(m);
 						break;
 					case 'quizAnswered':
-						$('qHelp').textContent = 'Réponse envoyée. Regarde la TV…';
+						$('qHelp').textContent = 'Answer sent. Watch the TV…';
 						break;
 					case 'quizReveal':
 						onQuizReveal(m);
@@ -749,8 +754,8 @@
 					case 'final':
 						clearInterval(countdown);
 						show('final');
-						$('finalTitle').textContent = m.rank === 1 ? 'Tu gagnes ! 🏆' : (m.rank + 'e sur ' + m.total);
-						$('finalText').textContent = m.score + ' points' + (m.mode === 'quiz' && m.best > 1 ? ' · meilleure série : ' + m.best + ' bonnes réponses d\'affilée' : '') + '.';
+						$('finalTitle').textContent = m.rank === 1 ? 'You win! 🏆' : (ord(m.rank) + ' of ' + m.total);
+						$('finalText').textContent = m.score + ' points' + (m.mode === 'quiz' && m.best > 1 ? ' · best streak: ' + m.best + ' right answers in a row' : '') + '.';
 						setScore(m.score);
 						vibrate(m.rank === 1 ? [80, 60, 80, 60, 200] : 60);
 						break;
@@ -795,7 +800,7 @@
 					return '<button class="' + cls + '" data-i="' + i + '"' + (m.answered !== null ? ' disabled' : '') + '>' +
 						'<span class="l" style="background:' + OPTION_COLORS[i] + '">' + OPTION_LETTERS[i] + '</span><span>' + escapeHtml(o) + '</span></button>';
 				}).join('');
-				$('qHelp').textContent = m.answered !== null ? 'Réponse envoyée. Regarde la TV…' : 'Plus tu réponds vite, plus tu marques.';
+				$('qHelp').textContent = m.answered !== null ? 'Answer sent. Watch the TV…' : 'The faster you answer, the more you score.';
 				startCountdown($('qTimer'), m.left);
 				if (m.answered === null) vibrate(25);
 			}
@@ -825,12 +830,12 @@
 					// La transition vers la question suivante a pu commencer entre-temps
 					if ($('intro').className === 'is-on') return;
 					show('quizResult');
-					$('qrTitle').textContent = m.chosen === null ? 'Pas de réponse… C\'était' : m.points ? 'Bonne réponse !' : 'Raté… C\'était';
+					$('qrTitle').textContent = m.chosen === null ? 'No answer… It was' : m.points ? 'Right answer!' : 'Missed… It was';
 					$('qrAnswer').textContent = m.answer;
 					$('qrPoints').textContent = m.points ? '+' + m.points : '0';
 					$('qrPoints').className = 'points ' + (m.points ? 'is-plus' : 'is-zero');
-					$('qrHelp').textContent = (m.streak >= 3 ? 'Série de ' + m.streak + ' ! ' : '') + (!m.score ? '' : m.rank === 1 ? 'Tu es en tête. ' : 'Tu es ' + m.rank + 'e. ') +
-						(m.last ? 'Dernière question !' : 'Question suivante dans quelques secondes…');
+					$('qrHelp').textContent = (m.streak >= 3 ? 'Streak of ' + m.streak + '! ' : '') + (!m.score ? '' : m.rank === 1 ? 'You’re in the lead. ' : 'You’re ' + ord(m.rank) + '. ') +
+						(m.last ? 'Final question!' : 'Next question in a few seconds…');
 					setScore(m.score);
 				}, onQuestion ? 1300 : 0);
 				vibrate(m.points ? [50, 40, 50] : 120);
@@ -841,7 +846,7 @@
 				bac = m;
 				show('bac');
 				$('bacLetter').textContent = m.letter;
-				$('bacInfo').textContent = 'Manche ' + m.n + ' / ' + m.total;
+				$('bacInfo').textContent = 'Round ' + m.n + ' / ' + m.total;
 				$('bacAlert').className = 'alert';
 				$('bacFields').innerHTML = m.cats.map(function (c, i) {
 					return '<div class="field"><label for="f' + i + '">' + escapeHtml(c) + '</label>' +
@@ -851,7 +856,7 @@
 				each('#bacFields input', function (input, i) {
 					input.value = m.answers[i] || '';
 				});
-				$('bacHelp').textContent = m.closed ? 'Temps écoulé !' : 'Remplis toutes les catégories pour pouvoir dire STOP.';
+				$('bacHelp').textContent = m.closed ? 'Time’s up!' : 'Fill in every category to be able to say STOP.';
 				startCountdown($('bacTimer'), m.left);
 				updateStop();
 				if (!m.closed) vibrate(25);
@@ -873,7 +878,7 @@
 			function checkLetter(input) {
 				var s = simplify(input.value);
 				var l = bac.letter.toLowerCase();
-				var bare = s.replace(/^(l'|d'|le |la |les |un |une |des |du |de la )/, '');
+				var bare = s.replace(/^(the |an |a |l'|d'|le |la |les |un |une |des |du |de la )/, '');
 				input.className = s && s.charAt(0) !== l && bare.charAt(0) !== l ? 'is-bad' : '';
 			}
 
@@ -908,7 +913,7 @@
 				if (!bac) return;
 				bac.stopped = true;
 				updateStop();
-				$('bacAlert').textContent = '✋ ' + m.by + ' a dit STOP ! Dépêche-toi…';
+				$('bacAlert').textContent = '✋ ' + m.by + ' said STOP! Hurry up…';
 				$('bacAlert').className = 'alert is-on';
 				startCountdown($('bacTimer'), m.left);
 				vibrate([150, 80, 150]);
@@ -921,7 +926,7 @@
 				bac.closed = true;
 				each('#bacFields input', function (input) { input.disabled = true; input.blur(); });
 				updateStop();
-				$('bacHelp').textContent = 'Temps écoulé ! Les réponses s\'affichent sur la TV.';
+				$('bacHelp').textContent = 'Time’s up! Answers are showing on the TV.';
 				vibrate(200);
 			}
 
@@ -929,22 +934,22 @@
 			function onReview(m) {
 				clearInterval(countdown);
 				show('review');
-				$('revInfo').textContent = 'Lettre ' + m.letter + ' · catégorie ' + (m.cat + 1) + ' / ' + m.count;
+				$('revInfo').textContent = 'Letter ' + m.letter + ' · category ' + (m.cat + 1) + ' / ' + m.count;
 				$('revCat').textContent = m.name;
 				var own = m.own;
-				$('revOwn').innerHTML = 'Ta réponse : <b>' + (own.answer ? escapeHtml(own.answer) : '—') + '</b><br>' +
-					(own.state === 'empty' ? 'Pas de réponse.' :
-						own.state === 'letter' ? 'Ne commence pas par ' + escapeHtml(m.letter) + '.' :
-							own.state === 'refused' ? 'Refusée par les autres joueurs.' :
-								'Valable pour l\'instant' + (own.vetoes ? ' (' + own.vetoes + ' contre)' : '') + '.');
+				$('revOwn').innerHTML = 'Your answer: <b>' + (own.answer ? escapeHtml(own.answer) : '—') + '</b><br>' +
+					(own.state === 'empty' ? 'No answer.' :
+						own.state === 'letter' ? 'Doesn’t start with ' + escapeHtml(m.letter) + '.' :
+							own.state === 'refused' ? 'Refused by the other players.' :
+								'Valid for now' + (own.vetoes ? ' (' + own.vetoes + ' against)' : '') + '.');
 				$('revList').innerHTML = m.entries.map(function (e) {
 					var votable = e.state === 'ok' || e.state === 'refused';
-					var note = e.state === 'empty' ? 'Pas de réponse' : e.state === 'letter' ? 'Mauvaise lettre' : '';
+					var note = e.state === 'empty' ? 'No answer' : e.state === 'letter' ? 'Wrong letter' : '';
 					return '<div class="entry' + (votable ? '' : ' is-ko') + '"><div class="txt"><div class="nm"><span class="dot" style="background:' + e.color + '"></span>' +
 						escapeHtml(e.name) + (note ? ' · ' + note : '') + '</div><div class="an">' + (e.answer ? escapeHtml(e.answer) : '—') + '</div></div>' +
 						(votable ? '<button class="veto' + (e.mine ? ' is-on' : '') + '" data-target="' + escapeHtml(e.id) + '" data-on="' + (e.mine ? '0' : '1') + '">' +
-							(e.mine ? 'Refusé ✕' : 'Refuser') + '</button>' : '') + '</div>';
-				}).join('') || '<p class="muted">Tu es seul : rien à valider.</p>';
+							(e.mine ? 'Rejected ✕' : 'Reject') + '</button>' : '') + '</div>';
+				}).join('') || '<p class="muted">You’re alone: nothing to review.</p>';
 				$('revList').setAttribute('data-cat', m.cat);
 			}
 
@@ -954,7 +959,7 @@
 				var on = b.getAttribute('data-on') === '1';
 				sendTv({ t: 'veto', cat: +$('revList').getAttribute('data-cat'), target: b.getAttribute('data-target'), on: on });
 				b.className = 'veto' + (on ? ' is-on' : '');
-				b.textContent = on ? 'Refusé ✕' : 'Refuser';
+				b.textContent = on ? 'Rejected ✕' : 'Reject';
 				b.setAttribute('data-on', on ? '0' : '1');
 				vibrate(15);
 			});
@@ -963,7 +968,7 @@
 				show('bacScores');
 				$('bsPoints').textContent = '+' + m.points;
 				$('bsPoints').className = 'points ' + (m.points ? 'is-plus' : 'is-zero');
-				$('bsHelp').textContent = 'Total : ' + m.score + ' pts · ' + (m.rank === 1 ? 'tu es en tête' : 'tu es ' + m.rank + 'e sur ' + m.total) + (m.last ? ' · dernière manche !' : '');
+				$('bsHelp').textContent = 'Total: ' + m.score + ' pts · ' + (m.rank === 1 ? 'you’re in the lead' : 'you’re ' + ord(m.rank) + ' of ' + m.total) + (m.last ? ' · final round!' : '');
 				$('bsCells').innerHTML = m.cats.map(function (c, i) {
 					var cell = m.cells[i] || { answer: '', pts: 0 };
 					return '<div><span><span class="c">' + escapeHtml(c) + '</span><br><span class="a">' + escapeHtml(cell.answer || '—') + '</span></span><b>' + cell.pts + '</b></div>';
@@ -994,7 +999,7 @@
 			$('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') connect(); });
 
 			show('join');
-			if (!room) $('joinStatus').textContent = 'Scanne le QR code affiché sur la TV.';
+			if (!room) $('joinStatus').textContent = 'Scan the QR code shown on the TV.';
 		})();
 	</script>
 </body>

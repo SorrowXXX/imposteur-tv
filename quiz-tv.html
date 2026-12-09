@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex">
-	<title>Quiz &amp; Petit Bac · TV</title>
+	<title>Quiz &amp; Stop the Bus · TV</title>
 	<style>
 		:root {
 			--text: #f5f5f7;
@@ -919,8 +919,8 @@
 
 <body>
 	<header>
-		<div class="brand"><span>Quiz</span> &amp; Petit Bac</div>
-		<div class="info" id="info">Préparation…</div>
+		<div class="brand"><span>Quiz</span> &amp; Stop the Bus</div>
+		<div class="info" id="info">Getting ready…</div>
 	</header>
 
 	<main>
@@ -928,18 +928,18 @@
 		<section class="screen" id="lobby">
 			<div class="qr-col">
 				<div class="qr" id="qr"></div>
-				<p>Scanne avec ton téléphone<br>pour rejoindre la partie</p>
+				<p>Scan with your phone<br>to join the game</p>
 				<div class="url" id="joinUrl"></div>
 			</div>
 			<div class="lobby-col">
-				<h1 id="lobbyTitle">En attente des joueurs…</h1>
-				<p class="muted" id="lobbyHelp" style="margin-top:0.6vw;font-size:1.3vw">Chacun joue sur son téléphone. Le premier arrivé (👑) peut aussi lancer la partie depuis son téléphone.</p>
-				<div class="levels" id="levels"><span class="label">Difficulté du quiz</span></div>
+				<h1 id="lobbyTitle">Waiting for players…</h1>
+				<p class="muted" id="lobbyHelp" style="margin-top:0.6vw;font-size:1.3vw">Everyone plays on their phone. The first to join (👑) can also start the game from their phone.</p>
+				<div class="levels" id="levels"><span class="label">Quiz difficulty</span></div>
 				<div class="modes">
-					<button class="btn mode" data-start="quiz:10"><b>Quiz</b><small>10 questions · réponds vite pour marquer plus</small></button>
-					<button class="btn mode" data-start="quiz:20"><b>Quiz long</b><small>20 questions</small></button>
-					<button class="btn mode" data-start="bac:3"><b>Petit Bac</b><small>3 manches · une lettre, 6 catégories</small></button>
-					<button class="btn mode" data-start="bac:5"><b>Petit Bac long</b><small>5 manches</small></button>
+					<button class="btn mode" data-start="quiz:10"><b>Quiz</b><small>10 questions · answer fast to score more</small></button>
+					<button class="btn mode" data-start="quiz:20"><b>Long quiz</b><small>20 questions</small></button>
+					<button class="btn mode" data-start="bac:3"><b>Stop the Bus</b><small>3 rounds · one letter, 6 categories</small></button>
+					<button class="btn mode" data-start="bac:5"><b>Long Stop the Bus</b><small>5 rounds</small></button>
 				</div>
 				<div class="lobby-players" id="lobbyPlayers"></div>
 			</div>
@@ -959,12 +959,12 @@
 
 		<!-- Manche de Petit Bac -->
 		<section class="screen" id="bac">
-			<div class="top-line"><span id="bacInfo"></span><span class="pill">Petit Bac</span></div>
+			<div class="top-line"><span id="bacInfo"></span><span class="pill">Stop the Bus</span></div>
 			<div class="bac-head">
 				<div class="big-letter" id="bacLetter"></div>
 				<div>
-					<h1>Un mot par catégorie</h1>
-					<p class="muted" style="margin-top:0.5vw;font-size:1.4vw">Qui commence par cette lettre. Le premier qui a tout rempli peut crier STOP !</p>
+					<h1>One word per category</h1>
+					<p class="muted" style="margin-top:0.5vw;font-size:1.4vw">Starting with this letter. The first to fill everything in can shout STOP!</p>
 				</div>
 				<div class="countdown" id="bacTime"></div>
 			</div>
@@ -979,8 +979,8 @@
 			<h1 id="revCat" style="margin-top:1.2vw"></h1>
 			<div class="review-grid" id="revGrid"></div>
 			<div class="foot">
-				<span>Sur ton téléphone, refuse les réponses qui ne te semblent pas valables. Refusée si plus de la moitié des autres joueurs votent contre.</span>
-				<button class="btn" id="revNext">Suivant</button>
+				<span>On your phone, reject answers you don’t think are valid. An answer is refused if more than half of the other players vote against it.</span>
+				<button class="btn" id="revNext">Next</button>
 			</div>
 		</section>
 
@@ -991,7 +991,7 @@
 			<div id="scBody" style="flex:1;min-height:0;overflow:hidden"></div>
 			<div class="foot">
 				<span id="scHelp"></span>
-				<button class="btn" id="scNext">Suivant</button>
+				<button class="btn" id="scNext">Next</button>
 			</div>
 		</section>
 
@@ -1001,7 +1001,7 @@
 			<div class="podium" id="podium"></div>
 			<div class="others" id="others"></div>
 			<div class="final-actions">
-				<button class="btn" id="againBtn">Rejouer</button>
+				<button class="btn" id="againBtn">Play again</button>
 			</div>
 		</section>
 	</main>
@@ -1072,7 +1072,7 @@
 			function renderLevels() {
 				var box = $('levels');
 				var focused = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-level') : null;
-				box.innerHTML = '<span class="label">Difficulté du quiz</span>' + QUIZ_LEVELS.map(function (l) {
+				box.innerHTML = '<span class="label">Quiz difficulty</span>' + QUIZ_LEVELS.map(function (l) {
 					return '<button class="btn level' + (l.id === level ? ' is-selected' : '') + '" data-level="' + l.id + '">' + escapeHtml(l.label) + '</button>';
 				}).join('');
 				if (focused) {
@@ -1145,7 +1145,7 @@
 				room = 'quiz-' + Math.random().toString(36).slice(2, 8);
 				peer = new Peer(room);
 				peer.on('open', function () {
-					$('info').textContent = 'Salle ' + room.slice(5).toUpperCase();
+					$('info').textContent = 'Room ' + room.slice(5).toUpperCase();
 					drawQr();
 				});
 				peer.on('connection', onConnection);
@@ -1157,7 +1157,7 @@
 						peer.destroy();
 						openRoom();
 					} else if (err.type === 'network' || err.type === 'server-error' || err.type === 'socket-error') {
-						$('info').textContent = 'Connexion au serveur perdue, nouvel essai…';
+						$('info').textContent = 'Lost connection to the server, retrying…';
 						setTimeout(function () { if (peer.disconnected && !peer.destroyed) peer.reconnect(); }, 3000);
 					}
 				});
@@ -1200,7 +1200,7 @@
 
 			function cleanName(name) {
 				name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 14);
-				return name || 'Joueur';
+				return name || 'Player';
 			}
 
 			function onHello(conn, msg) {
@@ -1212,7 +1212,7 @@
 						// Fait de la place en retirant un joueur hors ligne
 						var gone = list().filter(function (x) { return !x.online; })[0];
 						if (!gone) {
-							conn.send({ t: 'refused', reason: 'La partie est complète (' + MAX_PLAYERS + ' joueurs maximum).' });
+							conn.send({ t: 'refused', reason: 'The game is full (' + MAX_PLAYERS + ' players max).' });
 							return;
 						}
 						removePlayer(gone.pid);
@@ -1318,7 +1318,7 @@
 				$('strip').innerHTML = phase === 'lobby' || phase === 'q' || phase === 'qreveal' ? '' : html;
 				$('lobbyPlayers').innerHTML = html;
 				var count = online().length;
-				$('lobbyTitle').textContent = count ? count + ' joueur' + (count > 1 ? 's' : '') + ' prêt' + (count > 1 ? 's' : '') : 'En attente des joueurs…';
+				$('lobbyTitle').textContent = count ? count + ' player' + (count > 1 ? 's' : '') + ' ready' : 'Waiting for players…';
 				[].forEach.call(document.querySelectorAll('[data-start]'), function (b) { b.disabled = !count; });
 				if (phase === 'lobby') {
 					sendLobby();
@@ -1419,7 +1419,7 @@
 
 			function introMsg() {
 				var i = game.intro;
-				return { t: 'intro', kicker: i.kicker, title: i.letter ? 'Lettre ?' : i.title, sub: i.sub, left: Math.max(0, i.end - Date.now()) };
+				return { t: 'intro', kicker: i.kicker, title: i.letter ? 'Letter?' : i.title, sub: i.sub, left: Math.max(0, i.end - Date.now()) };
 			}
 
 			// ---------- Quiz ----------
@@ -1431,8 +1431,8 @@
 				var last = game.i + 1 >= game.total;
 				playIntro({
 					kicker: game.level.label,
-					title: last && game.total > 1 ? 'Dernière question' : 'Question ' + (game.i + 1),
-					sub: (last && game.total > 1 ? '' : 'sur ' + game.total + ' · ') + raw[0]
+					title: last && game.total > 1 ? 'Final question' : 'Question ' + (game.i + 1),
+					sub: (last && game.total > 1 ? '' : 'of ' + game.total + ' · ') + raw[0]
 				}, startQuestion);
 			}
 
@@ -1551,9 +1551,9 @@
 				game.cats = shuffle(BAC_CATEGORIES).slice(0, BAC_CAT_COUNT);
 				var lastRound = game.n >= game.total && game.total > 1;
 				playIntro({
-					kicker: lastRound ? 'Dernière manche' : 'Manche ' + game.n + ' / ' + game.total,
+					kicker: lastRound ? 'Final round' : 'Round ' + game.n + ' / ' + game.total,
 					letter: game.letter,
-					sub: 'Petit Bac · ' + game.cats.length + ' catégories'
+					sub: 'Stop the Bus · ' + game.cats.length + ' categories'
 				}, startBacRound);
 			}
 
@@ -1564,7 +1564,7 @@
 				game.end = Date.now() + BAC_TIME * 1000;
 				phase = 'bac';
 
-				$('bacInfo').textContent = 'Manche ' + game.n + ' / ' + game.total;
+				$('bacInfo').textContent = 'Round ' + game.n + ' / ' + game.total;
 				$('bacLetter').textContent = game.letter;
 				$('bacCats').innerHTML = game.cats.map(function (c) { return '<div>' + escapeHtml(c) + '</div>'; }).join('');
 				$('bacStop').className = 'stop-banner';
@@ -1614,7 +1614,7 @@
 				if (filledCount(p.pid) < game.cats.length) return;
 				game.stopBy = p.name;
 				game.end = Math.min(game.end, Date.now() + STOP_DELAY * 1000);
-				$('bacStop').textContent = '✋ ' + p.name + ' a dit STOP ! Encore ' + STOP_DELAY + ' secondes…';
+				$('bacStop').textContent = '✋ ' + p.name + ' said STOP! ' + STOP_DELAY + ' more seconds…';
 				$('bacStop').className = 'stop-banner is-on';
 				broadcast({ t: 'bacStop', by: p.name, left: secondsLeft() });
 			}
@@ -1624,7 +1624,7 @@
 				phase = 'collect';
 				broadcast({ t: 'bacEnd' });
 				$('bacTime').textContent = '0:00';
-				$('bacStop').textContent = 'Temps écoulé ! On ramasse les copies…';
+				$('bacStop').textContent = 'Time’s up! Collecting answers…';
 				$('bacStop').className = 'stop-banner is-on';
 				// Laisse le temps aux téléphones d'envoyer leurs dernières réponses
 				autoNext = setTimeout(startReview, 1500);
@@ -1639,7 +1639,7 @@
 
 			// Retire l'article : « Le Havre » compte pour H comme pour L
 			function withoutArticle(s) {
-				return s.replace(/^\s*(l'|l’|d'|d’|le |la |les |un |une |des |du |de la |de l'|de l’)/, '');
+				return s.replace(/^\s*(the |an |a |l'|l’|d'|d’|le |la |les |un |une |des |du |de la |de l'|de l’)/, '');
 			}
 
 			function key(text) {
@@ -1658,16 +1658,16 @@
 				game.cat = 0;
 				game.vetoes = game.cats.map(function () { return {}; });
 				phase = 'review';
-				$('revLetter').textContent = 'Lettre ' + game.letter;
+				$('revLetter').textContent = 'Letter ' + game.letter;
 				nextReviewCategory(true);
 			}
 
 			function nextReviewCategory(first) {
 				if (!first) game.cat++;
 				if (game.cat >= game.cats.length) return scoreBacRound();
-				$('revInfo').textContent = 'Manche ' + game.n + ' / ' + game.total + ' · catégorie ' + (game.cat + 1) + ' / ' + game.cats.length;
+				$('revInfo').textContent = 'Round ' + game.n + ' / ' + game.total + ' · category ' + (game.cat + 1) + ' / ' + game.cats.length;
 				$('revCat').textContent = game.cats[game.cat];
-				$('revNext').textContent = game.cat + 1 >= game.cats.length ? 'Voir les points' : 'Catégorie suivante';
+				$('revNext').textContent = game.cat + 1 >= game.cats.length ? 'See the points' : 'Next category';
 				show('review');
 				renderReview();
 				broadcast(reviewMsg);
@@ -1698,11 +1698,11 @@
 				$('revGrid').innerHTML = list().map(function (p) {
 					var e = entryState(p.pid, cat);
 					var cls = 'entry', label;
-					if (e.state === 'empty') { cls += ' is-ko'; label = 'Pas de réponse'; }
-					else if (e.state === 'letter') { cls += ' is-ko'; label = 'Ne commence pas par ' + game.letter; }
-					else if (e.state === 'refused') { cls += ' is-ko'; label = 'Refusée (' + e.vetoes + ' vote' + (e.vetoes > 1 ? 's' : '') + ')'; }
-					else if (keys[key(e.answer)] > 1) { cls += ' is-dup is-ok'; label = 'Même réponse qu\'un autre'; }
-					else { cls += ' is-ok'; label = '✓ Valable' + (e.vetoes ? ' · ' + e.vetoes + ' contre' : ''); }
+					if (e.state === 'empty') { cls += ' is-ko'; label = 'No answer'; }
+					else if (e.state === 'letter') { cls += ' is-ko'; label = 'Doesn’t start with ' + game.letter; }
+					else if (e.state === 'refused') { cls += ' is-ko'; label = 'Refused (' + e.vetoes + ' vote' + (e.vetoes > 1 ? 's' : '') + ')'; }
+					else if (keys[key(e.answer)] > 1) { cls += ' is-dup is-ok'; label = 'Same answer as someone else'; }
+					else { cls += ' is-ok'; label = '✓ Valid' + (e.vetoes ? ' · ' + e.vetoes + ' against' : ''); }
 					return '<div class="' + cls + '"><div class="name"><span class="dot" style="background:' + p.color + '"></span>' + escapeHtml(p.name) + '</div>' +
 						'<div class="ans">' + (e.answer ? escapeHtml(e.answer) : '—') + '</div><div class="state">' + label + '</div></div>';
 				}).join('');
@@ -1757,12 +1757,12 @@
 				list().forEach(function (p) { p.score += round[p.pid].total; });
 				game.round = round;
 
-				$('scInfo').textContent = 'Manche ' + game.n + ' / ' + game.total;
-				$('scPill').textContent = 'Lettre ' + game.letter;
-				$('scTitle').textContent = 'Points de la manche';
-				$('scHelp').textContent = '15 pts : seul à avoir une réponse valable · 10 pts : réponse unique · 5 pts : même réponse qu\'un autre';
-				$('scNext').textContent = game.n >= game.total ? 'Résultats finaux' : 'Manche suivante';
-				var head = '<tr><th>Joueur</th>' + game.cats.map(function (c) { return '<th>' + escapeHtml(c) + '</th>'; }).join('') + '<th>Manche</th><th>Total</th></tr>';
+				$('scInfo').textContent = 'Round ' + game.n + ' / ' + game.total;
+				$('scPill').textContent = 'Letter ' + game.letter;
+				$('scTitle').textContent = 'Round points';
+				$('scHelp').textContent = '15 pts: only valid answer · 10 pts: unique answer · 5 pts: same answer as someone else';
+				$('scNext').textContent = game.n >= game.total ? 'Final results' : 'Next round';
+				var head = '<tr><th>Player</th>' + game.cats.map(function (c) { return '<th>' + escapeHtml(c) + '</th>'; }).join('') + '<th>Round</th><th>Total</th></tr>';
 				var rows = ranked().map(function (p) {
 					var r = round[p.pid];
 					return '<tr><td><span class="dot" style="background:' + p.color + '"></span>' + escapeHtml(p.name) + '</td>' +
@@ -1789,7 +1789,7 @@
 				var medals = ['🥇', '🥈', '🥉'];
 				var heights = [17, 13, 10];
 				var podiumOrder = [1, 0, 2].filter(function (i) { return r[i]; });
-				$('finalTitle').textContent = r.length ? r[0].name + ' remporte la partie !' : 'Partie terminée';
+				$('finalTitle').textContent = r.length ? r[0].name + ' wins the game!' : 'Game over';
 				$('podium').innerHTML = podiumOrder.map(function (i) {
 					var p = r[i];
 					return '<div class="step" style="height:' + heights[i] + 'vw;box-shadow:inset 0 0.3vw 0 ' + p.color + '"><div class="medal">' + medals[i] + '</div>' +

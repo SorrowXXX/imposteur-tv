@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="robots" content="noindex">
 	<meta name="theme-color" content="#000000">
-	<title>Imposteur</title>
+	<title>Impostor</title>
 	<style>
 		:root {
 			--text: #f5f5f7;
@@ -209,7 +209,7 @@
 
 			var card = document.getElementById('card');
 			var data = null;
-			var t = TEXT.fr;
+			var t = TEXT.en;
 			var revealed = false;
 
 			function decode(hash) {
@@ -230,7 +230,7 @@
 
 			function render() {
 				if (!data) {
-					card.innerHTML = '<div class="text" style="margin-top:0">' + TEXT.fr.invalid + '</div>';
+					card.innerHTML = '<div class="text" style="margin-top:0">' + TEXT.en.invalid + '</div>';
 					return;
 				}
 				if (!revealed) {
@@ -257,9 +257,9 @@
 
 			function load() {
 				data = decode(location.hash);
-				t = (data && TEXT[data.l]) || TEXT.fr;
+				t = (data && TEXT[data.l]) || TEXT.en;
 				revealed = false;
-				document.documentElement.lang = (data && data.l) || 'fr';
+				document.documentElement.lang = (data && data.l) || 'en';
 				var color = data ? COLORS[data.c % COLORS.length] : '#8e8e93';
 				document.documentElement.style.setProperty('--color', color);
 				document.getElementById('av').textContent = data ? data.p : '?';
