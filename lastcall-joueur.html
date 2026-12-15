@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#000000">
+	<title>Last Call · Player</title>
+	<style>
+		:root {
+			--text: #f5f5f7;
+			--text-secondary: #8e8e93;
+			--c: #5e5ce6;
+			--a: #5e5ce6;
+			--b: #bf5af2;
+			--good: #30d158;
+			--bad: #ff453a;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		html,
+		body {
+			min-height: 100%;
+			background: #000;
+		}
+
+		body {
+			color: var(--text);
+			font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+			-webkit-font-smoothing: antialiased;
+			padding: max(18px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+			-webkit-user-select: none;
+			user-select: none;
+			background: radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.08), transparent 60%), #000;
+		}
+
+		header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.who {
+			display: flex;
+			align-items: center;
+			font-size: 19px;
+			font-weight: 700;
+		}
+
+		.dot {
+			display: inline-block;
+			flex: none;
+			width: 14px;
+			height: 14px;
+			margin-right: 10px;
+			border-radius: 50%;
+			background: var(--c);
+			box-shadow: 0 0 12px var(--c);
+		}
+
+		.pill {
+			padding: 6px 14px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.1);
+			font-size: 15px;
+			font-weight: 800;
+		}
+
+		section {
+			display: none;
+			margin-top: 22px;
+		}
+
+		section.is-on {
+			display: block;
+		}
+
+		h1 {
+			font-size: 28px;
+			font-weight: 800;
+			letter-spacing: -0.5px;
+			line-height: 1.15;
+		}
+
+		h2 {
+			font-size: 17px;
+			font-weight: 800;
+		}
+
+		.muted {
+			margin-top: 8px;
+			font-size: 16px;
+			line-height: 1.45;
+			color: var(--text-secondary);
+		}
+
+		.center {
+			text-align: center;
+		}
+
+		input {
+			width: 100%;
+			margin-top: 14px;
+			padding: 16px 18px;
+			border: 0;
+			border-radius: 16px;
+			outline: none;
+			background: rgba(255, 255, 255, 0.1);
+			color: var(--text);
+			font: inherit;
+			font-size: 19px;
+			font-weight: 600;
+			-webkit-user-select: text;
+			user-select: text;
+		}
+
+		button {
+			display: block;
+			width: 100%;
+			margin-top: 12px;
+			padding: 17px;
+			border: 0;
+			border-radius: 16px;
+			background: var(--text);
+			color: #000;
+			font: inherit;
+			font-size: 18px;
+			font-weight: 700;
+		}
+
+		button:disabled {
+			opacity: 0.35;
+		}
+
+		button.ghost {
+			background: rgba(255, 255, 255, 0.1);
+			color: var(--text);
+		}
+
+		.list div {
+			display: flex;
+			align-items: center;
+			margin-top: 8px;
+			padding: 13px 16px;
+			border-radius: 14px;
+			background: rgba(255, 255, 255, 0.07);
+			font-size: 17px;
+			font-weight: 600;
+		}
+
+		.list .dot {
+			width: 11px;
+			height: 11px;
+			box-shadow: none;
+		}
+
+		.list b {
+			margin-left: auto;
+		}
+
+		.host-box {
+			margin-top: 22px;
+			padding: 16px;
+			border-radius: 20px;
+			background: rgba(255, 255, 255, 0.07);
+		}
+
+		.choice {
+			display: flex;
+			margin: 4px -4px 0;
+		}
+
+		.choice button {
+			flex: 1;
+			margin: 8px 4px 0;
+			padding: 13px 8px;
+			background: rgba(255, 255, 255, 0.1);
+			color: var(--text);
+			font-size: 16px;
+		}
+
+		.choice button.is-sel {
+			background: var(--text);
+			color: #000;
+		}
+
+		.grad {
+			background: linear-gradient(90deg, var(--a), var(--b));
+			color: #fff;
+		}
+
+		/* Palier */
+		.lv-time {
+			margin-top: 40px;
+			font-size: 64px;
+			font-weight: 900;
+			letter-spacing: -2px;
+			background: linear-gradient(90deg, var(--a), var(--b));
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+
+		/* Carte */
+		.top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-size: 14px;
+			font-weight: 700;
+			color: var(--text-secondary);
+		}
+
+		.top .time {
+			color: var(--text);
+			font-size: 17px;
+			font-weight: 900;
+		}
+
+		.card {
+			margin-top: 12px;
+			padding: 20px;
+			border-radius: 22px;
+			background: rgba(255, 255, 255, 0.08);
+		}
+
+		.kind {
+			display: inline-block;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: linear-gradient(90deg, var(--a), var(--b));
+			font-size: 12px;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.6px;
+		}
+
+		.c-text {
+			margin-top: 14px;
+			font-size: 23px;
+			font-weight: 800;
+			line-height: 1.25;
+		}
+
+		.you {
+			margin-top: 14px;
+			padding: 12px 14px;
+			border-radius: 14px;
+			background: var(--c);
+			color: #fff;
+			font-size: 17px;
+			font-weight: 800;
+		}
+
+		.rule {
+			margin-top: 12px;
+			padding: 10px 14px;
+			border-radius: 14px;
+			background: rgba(255, 255, 255, 0.06);
+			font-size: 14px;
+			line-height: 1.4;
+			color: var(--text-secondary);
+		}
+
+		.result {
+			margin-top: 16px;
+			padding: 16px;
+			border-radius: 16px;
+			background: rgba(255, 255, 255, 0.12);
+			font-size: 20px;
+			font-weight: 800;
+			text-align: center;
+		}
+
+		.vote button {
+			display: flex;
+			align-items: center;
+			text-align: left;
+			background: rgba(255, 255, 255, 0.1);
+			color: var(--text);
+		}
+
+		.vote button.is-chosen {
+			background: var(--text);
+			color: #000;
+		}
+
+		.vote .dot {
+			width: 12px;
+			height: 12px;
+			box-shadow: none;
+		}
+
+		.timer {
+			font-size: 20px;
+			font-weight: 900;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.timer.is-low {
+			color: var(--bad);
+		}
+
+		.btn-good {
+			background: var(--good);
+		}
+
+		.btn-bad {
+			background: var(--bad);
+			color: #fff;
+		}
+
+		.host-row {
+			display: flex;
+			margin: 6px -4px 0;
+		}
+
+		.host-row button {
+			flex: 1;
+			margin: 12px 4px 0;
+		}
+
+		.award {
+			display: flex;
+			align-items: center;
+			margin-top: 10px;
+			padding: 14px 16px;
+			border-radius: 16px;
+			background: rgba(255, 255, 255, 0.07);
+		}
+
+		.award .e {
+			font-size: 30px;
+			margin-right: 14px;
+		}
+
+		.award small {
+			display: block;
+			font-size: 12px;
+			font-weight: 700;
+			color: var(--text-secondary);
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.award b {
+			font-size: 18px;
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<div class="who"><span class="dot"></span><span id="me">Last Call</span></div>
+		<div class="pill" id="sips" style="display:none">🍺 0</div>
+	</header>
+
+	<section id="join">
+		<h1>Join the night</h1>
+		<p class="muted">Pick the name shown on the TV.</p>
+		<input id="name" maxlength="14" placeholder="Your name" autocomplete="off" autocapitalize="words">
+		<button id="joinBtn">Join</button>
+		<p class="muted" id="joinStatus"></p>
+	</section>
+
+	<section id="wait">
+		<h1>You’re in 🥂</h1>
+		<p class="muted" id="waitHelp">The night starts from the TV.</p>
+		<div class="list" id="players"></div>
+		<div class="host-box" id="hostBox" style="display:none">
+			<h2>👑 You’re the host</h2>
+			<p class="muted" style="margin-top:6px;font-size:14px">Cards</p>
+			<div class="choice">
+				<button data-key="content" data-value="spicy">Spicy</button>
+				<button data-key="content" data-value="hot">Hot 🔥 18+</button>
+			</div>
+			<p class="muted" style="margin-top:12px;font-size:14px">Length</p>
+			<div class="choice">
+				<button data-key="length" data-value="short">Pregame · 30</button>
+				<button data-key="length" data-value="long">Full night · 50</button>
+			</div>
+			<button class="grad" id="startBtn" style="margin-top:18px">Start the night</button>
+		</div>
+		<p class="muted" id="modeInfo"></p>
+	</section>
+
+	<section id="level" class="center">
+		<div class="lv-time" id="lvTime"></div>
+		<h1 id="lvName" style="margin-top:6px"></h1>
+		<p class="muted" id="lvSub"></p>
+	</section>
+
+	<section id="card">
+		<div class="top"><span id="cInfo"></span><span class="time" id="cTime"></span></div>
+		<div class="card">
+			<span class="kind" id="cKind"></span>
+			<div class="c-text" id="cText"></div>
+			<p class="muted" id="cSub"></p>
+		</div>
+		<div class="you" id="cYou" style="display:none"></div>
+		<div id="cDecide" style="display:none">
+			<button class="btn-good" id="doneBtn">Done ✅</button>
+			<button class="btn-bad" id="drinkBtn">I’ll drink instead 🍺</button>
+		</div>
+		<div id="cVote" style="display:none">
+			<div class="top" style="margin-top:18px"><span id="voteTitle">Your vote</span><span class="timer" id="vTimer"></span></div>
+			<div class="vote" id="voteList"></div>
+		</div>
+		<div class="result" id="cResult" style="display:none"></div>
+		<div class="rule" id="cRule" style="display:none"></div>
+		<div class="host-row" id="hostRow" style="display:none">
+			<button class="ghost" id="skipBtn">Skip</button>
+			<button id="nextBtn">Next card</button>
+		</div>
+	</section>
+
+	<section id="final">
+		<h1>2:00 AM. Last call! 🥂</h1>
+		<p class="muted" id="finalText"></p>
+		<div id="awards"></div>
+		<div class="list" id="ranking" style="margin-top:14px"></div>
+		<button class="ghost" id="againBtn" style="display:none">New night</button>
+	</section>
+
+	<section id="refused">
+		<h1>Couldn’t join</h1>
+		<p class="muted" id="refusedText"></p>
+		<button id="retryBtn" class="ghost">Try again</button>
+	</section>
+
+	<script src="js/peerjs.min.js"></script>
+	<script>
+		(function () {
+			var room = (location.hash.match(/r=([a-z0-9-]+)/) || [])[1];
+			var THEMES = [{ a: '#5e5ce6', b: '#bf5af2' }, { a: '#0a84ff', b: '#64d2ff' }, { a: '#ff9f0a', b: '#ffd60a' }, { a: '#ff375f', b: '#bf5af2' }, { a: '#ff2d55', b: '#ff453a' }];
+			var pid;
+			try {
+				pid = localStorage.getItem('lcPid');
+				if (!pid) {
+					pid = Math.random().toString(36).slice(2, 12);
+					localStorage.setItem('lcPid', pid);
+				}
+				document.getElementById('name').value = localStorage.getItem('lcName') || localStorage.getItem('qzName') || localStorage.getItem('btName') || '';
+			} catch (e) {
+				pid = Math.random().toString(36).slice(2, 12);
+			}
+
+			var peer = null, conn = null;
+			var joined = false;
+			var state = null;
+			var countdown = null;
+			var lastCardKey = null;
+
+			function $(id) { return document.getElementById(id); }
+
+			function escapeHtml(text) {
+				return String(text == null ? '' : text).replace(/[&<>"']/g, function (c) {
+					return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }[c];
+				});
+			}
+
+			function show(id) {
+				['join', 'wait', 'level', 'card', 'final', 'refused'].forEach(function (s) {
+					$(s).className = (s === id ? 'is-on' : '') + (s === 'level' ? ' center' : '');
+				});
+			}
+
+			function vibrate(pattern) {
+				if (navigator.vibrate) navigator.vibrate(pattern);
+			}
+
+			function sendTv(msg) {
+				if (conn && conn.open) {
+					try { conn.send(msg); } catch (e) { }
+				}
+			}
+
+			function setTheme(level) {
+				var t = THEMES[level] || THEMES[0];
+				document.documentElement.style.setProperty('--a', t.a);
+				document.documentElement.style.setProperty('--b', t.b);
+			}
+
+			function keepAwake() {
+				if (navigator.wakeLock && navigator.wakeLock.request) {
+					navigator.wakeLock.request('screen').catch(function () { });
+				}
+			}
+
+			// ---------- Connexion ----------
+			function connect() {
+				var name = $('name').value.trim();
+				if (!room) return ($('joinStatus').textContent = 'Scan the QR code shown on the TV.');
+				if (!name) return ($('joinStatus').textContent = 'Pick a name.');
+				try { localStorage.setItem('lcName', name); } catch (e) { }
+				$('joinStatus').textContent = 'Connecting to the TV…';
+				$('joinBtn').disabled = true;
+				if (peer) peer.destroy();
+				peer = new Peer();
+				peer.on('open', function () {
+					conn = peer.connect(room, { serialization: 'json', reliable: true });
+					conn.on('open', function () {
+						joined = true;
+						conn.send({ t: 'hello', pid: pid, name: name });
+						keepAwake();
+					});
+					conn.on('data', onMessage);
+					conn.on('close', function () { lost(); });
+				});
+				peer.on('error', function (err) {
+					lost(err.type === 'peer-unavailable' ? 'This game no longer exists on the TV. Scan the QR code again.' : null);
+				});
+			}
+
+			function lost(message) {
+				conn = null;
+				$('joinBtn').disabled = false;
+				$('refusedText').textContent = message || 'The connection to the TV was lost.';
+				clearInterval(countdown);
+				show('refused');
+			}
+
+			document.addEventListener('visibilitychange', function () {
+				if (document.hidden || !joined) return;
+				keepAwake();
+				if (!conn || !conn.open) connect();
+			});
+
+			// ---------- Messages de la TV ----------
+			function onMessage(m) {
+				if (!m) return;
+				if (m.t === 'welcome') {
+					document.documentElement.style.setProperty('--c', m.color);
+					$('me').textContent = m.name;
+					$('sips').style.display = '';
+					return;
+				}
+				if (m.t === 'refused') {
+					joined = false;
+					return lost(m.reason);
+				}
+				if (m.t === 'state') render(m);
+			}
+
+			function render(m) {
+				state = m;
+				$('sips').textContent = '🍺 ' + (m.sips || 0);
+				setTheme(m.phase === 'lobby' ? 0 : m.level || 0);
+				if (m.phase === 'lobby') return renderLobby(m);
+				if (m.phase === 'level') {
+					$('lvTime').textContent = m.time;
+					$('lvName').textContent = m.levelName;
+					$('lvSub').textContent = m.sub;
+					clearInterval(countdown);
+					show('level');
+					return;
+				}
+				if (m.phase === 'card' && m.kind) return renderCard(m);
+				if (m.phase === 'final') return renderFinal(m);
+			}
+
+			function renderLobby(m) {
+				$('players').innerHTML = (m.players || []).map(function (p) {
+					return '<div style="' + (p.online ? '' : 'opacity:.4') + '"><span class="dot" style="background:' + p.color + '"></span>' + escapeHtml(p.name) + (p.host ? ' 👑' : '') + '</div>';
+				}).join('');
+				$('hostBox').style.display = m.host ? '' : 'none';
+				$('waitHelp').textContent = m.host ? 'Pick the settings and start the night from here or from the TV.' : 'The night starts from the TV.';
+				[].forEach.call(document.querySelectorAll('.choice button'), function (b) {
+					b.className = m[b.getAttribute('data-key')] === b.getAttribute('data-value') ? 'is-sel' : '';
+				});
+				$('modeInfo').textContent = m.host ? '' : (m.content === 'hot' ? 'Cards: Hot 🔥 18+' : 'Cards: Spicy') + ' · ' + (m.length === 'short' ? 'Pregame' : 'Full night');
+				clearInterval(countdown);
+				lastCardKey = null;
+				show('wait');
+			}
+
+			function renderCard(m) {
+				var key = m.i + ':' + m.text;
+				var fresh = key !== lastCardKey;
+				lastCardKey = key;
+				$('cInfo').textContent = 'Card ' + m.i + ' / ' + m.total + ' · ' + (m.hot ? '🔥 ' : '') + m.levelName;
+				$('cTime').textContent = m.time;
+				$('cKind').textContent = m.kind;
+				$('cText').textContent = m.text;
+				$('cSub').textContent = m.sub;
+
+				var you = '';
+				if (m.role === 'a' && (m.type === 'dare' || m.type === 'truth')) you = 'It’s your turn!';
+				else if (m.role && m.type === 'duel') you = 'You’re in this duel!';
+				else if (m.role) you = 'You’re in this card!';
+				$('cYou').style.display = you ? '' : 'none';
+				$('cYou').textContent = you;
+				if (fresh && m.role) vibrate([80, 60, 80]);
+
+				$('cDecide').style.display = m.canDecide ? '' : 'none';
+				if (m.canDecide && m.role !== 'a') {
+					$('doneBtn').textContent = m.targetName + ' did it ✅';
+					$('drinkBtn').textContent = m.targetName + ' drinks 🍺';
+				} else {
+					$('doneBtn').textContent = 'Done ✅';
+					$('drinkBtn').textContent = 'I’ll drink instead 🍺';
+				}
+
+				$('cVote').style.display = m.options ? '' : 'none';
+				clearInterval(countdown);
+				$('vTimer').textContent = '';
+				if (m.options) {
+					$('voteTitle').textContent = m.type === 'duel' ? 'Who won?' : 'Your vote';
+					$('voteList').innerHTML = m.options.map(function (o) {
+						return '<button data-pid="' + escapeHtml(o.pid) + '"' + (m.myVote === o.pid ? ' class="is-chosen"' : '') + '><span class="dot" style="background:' + o.color + ';margin-right:12px"></span>' + escapeHtml(o.name) + '</button>';
+					}).join('');
+					if (m.type === 'vote' && m.left != null) startCountdown(m.left);
+				}
+
+				$('cResult').style.display = m.result ? '' : 'none';
+				$('cResult').textContent = m.result || '';
+				$('cRule').style.display = m.rule ? '' : 'none';
+				$('cRule').textContent = m.rule ? '📜 Rule in play: ' + m.rule : '';
+				$('hostRow').style.display = m.host ? '' : 'none';
+				if (fresh) window.scrollTo(0, 0);
+				show('card');
+			}
+
+			function startCountdown(left) {
+				var end = Date.now() + left * 1000;
+				function draw() {
+					var s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+					$('vTimer').textContent = s + ' s';
+					$('vTimer').className = 'timer' + (s <= 5 ? ' is-low' : '');
+					if (!s) clearInterval(countdown);
+				}
+				draw();
+				countdown = setInterval(draw, 250);
+			}
+
+			function renderFinal(m) {
+				clearInterval(countdown);
+				$('finalText').textContent = 'The game handed you ' + m.sips + (m.sips === 1 ? ' sip' : ' sips') + ' tonight. Time to head out!';
+				$('awards').innerHTML = (m.awards || []).map(function (a) {
+					return '<div class="award"><span class="e">' + a.e + '</span><div><small>' + escapeHtml(a.t) + '</small><b>' + escapeHtml(a.w) + '</b></div></div>';
+				}).join('');
+				$('ranking').innerHTML = (m.ranking || []).map(function (p) {
+					return '<div><span class="dot" style="background:' + p.color + '"></span>' + escapeHtml(p.name) + '<b>🍺 ' + p.sips + '</b></div>';
+				}).join('');
+				$('againBtn').style.display = m.host ? '' : 'none';
+				show('final');
+			}
+
+			// ---------- Actions ----------
+			$('joinBtn').onclick = connect;
+			$('name').addEventListener('keydown', function (e) { if (e.keyCode === 13) connect(); });
+			$('retryBtn').onclick = function () { show('join'); connect(); };
+			[].forEach.call(document.querySelectorAll('.choice button'), function (b) {
+				b.onclick = function () { sendTv({ t: 'setting', key: b.getAttribute('data-key'), value: b.getAttribute('data-value') }); };
+			});
+			$('startBtn').onclick = function () { sendTv({ t: 'start' }); };
+			$('doneBtn').onclick = function () { sendTv({ t: 'decide', done: true }); };
+			$('drinkBtn').onclick = function () { sendTv({ t: 'decide', done: false }); };
+			$('voteList').addEventListener('click', function (e) {
+				var b = e.target.closest ? e.target.closest('[data-pid]') : null;
+				if (!b) return;
+				vibrate(30);
+				[].forEach.call($('voteList').children, function (x) { x.className = x === b ? 'is-chosen' : ''; });
+				sendTv({ t: 'vote', pid: b.getAttribute('data-pid') });
+			});
+			$('nextBtn').onclick = function () { sendTv({ t: 'next' }); };
+			$('skipBtn').onclick = function () { sendTv({ t: 'skip' }); };
+			$('againBtn').onclick = function () { sendTv({ t: 'again' }); };
+
+			show('join');
+		})();
+	</script>
+</body>
+
+</html>
